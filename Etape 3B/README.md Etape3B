@@ -1,10 +1,10 @@
-# Étape 3A – Dynamisation du formulaire
+ Étape 3B – Dynamisation du formulaire
 
-## Présentation
+ Présentation
 
 Cette étape consiste à rendre le formulaire de saisie des tâches dynamique à l’aide de JavaScript et des listes de paramètres définies dans le projet.
 
-## Travail réalisé
+Travail réalisé
 
 - Reprise du formulaire développé à l’étape 3A ;
 - Définition des listes de paramètres en JavaScript ;
@@ -12,22 +12,22 @@ Cette étape consiste à rendre le formulaire de saisie des tâches dynamique à
 - Affichage des catégories, des priorités et des statuts ;
 - Filtrage des phases de réalisation en fonction de la catégorie sélectionnée.
 
-## Technologies utilisées
+Technologies utilisées
 
-- **HTML5** : structure du formulaire ;
-- **CSS3** : mise en forme ;
-- **JavaScript** : gestion des données et génération dynamique des listes.
+- HTML5 : structure du formulaire ;
+- CSS3 : mise en forme ;
+- JavaScript: gestion des données et génération dynamique des listes.
 
-## Fonctionnement
+ Fonctionnement
 
 Les options des listes déroulantes sont générées à partir des données définies en JavaScript. Lorsqu’une catégorie est sélectionnée, seules les phases de réalisation qui lui correspondent sont proposées.
 
-## Objectif
+ Objectif
 
 Cette étape permet de passer d’un formulaire statique à un formulaire dynamique.
 
 L’enregistrement des tâches dans `localStorage` et leur affichage dans un tableau récapitulatif sont traités dans les étapes suivantes du projet.
 
-## Accès au formulaire
+Accès au formulaire
 
-[Accéder au formulaire de gestion des tâches – Étape 3A](https://lovensky.alwaysdata.net/step3B.html)
+[Accéder au formulaire de gestion des tâches – Étape 3B](https://lovensky.alwaysdata.net/step3b.html)
