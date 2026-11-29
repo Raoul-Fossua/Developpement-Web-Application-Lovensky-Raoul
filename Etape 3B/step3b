@@ -101,7 +101,7 @@ function saveTask() {
 </head>
 
 <body>
-  <nav><a href="seeCategoryList.html">See Category List</a></nav>
+  <nav><a href="seeTaskList.html">See Category List</a></nav>
 
   <header>
     <h1>Insert a new task</h1>
