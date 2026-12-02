@@ -6,7 +6,7 @@ Cette étape consiste à rendre le formulaire de saisie des tâches dynamique à
 
 ## Travail réalisé
 
-- Reprise du formulaire développé à l’étape 2A ;
+- Reprise du formulaire développé à l'étape 2A ;
 - Définition des listes de paramètres en JavaScript ;
 - Génération dynamique des options des listes déroulantes ;
 - Affichage des catégories, des priorités et des statuts ;
@@ -20,13 +20,13 @@ Cette étape consiste à rendre le formulaire de saisie des tâches dynamique à
 
 ## Fonctionnement
 
-Les options des listes déroulantes sont générées à partir des données définies en JavaScript. Lorsqu’une catégorie est sélectionnée, seules les phases de réalisation qui lui correspondent sont proposées.
+Les options des listes déroulantes sont générées à partir des données définies en JavaScript. Lorsqu'une catégorie est sélectionnée, seules les phases de réalisation qui lui correspondent sont proposées.
 
 ## Objectif
 
-Cette étape permet de passer d’un formulaire statique à un formulaire dynamique.
+Cette étape permet de passer d'un formulaire statique à un formulaire dynamique.
 
-L’enregistrement des tâches dans `localStorage` et leur affichage dans un tableau récapitulatif sont traités dans les étapes suivantes du projet.
+L'enregistrement des tâches dans `localStorage` et leur affichage dans un tableau récapitulatif sont traités dans les étapes suivantes du projet.
 
 ## Accès au formulaire
 
