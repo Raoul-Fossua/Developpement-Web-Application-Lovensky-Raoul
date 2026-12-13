@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liste des tâches - Étape 3D</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-width: 320px;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  width: 100%;
+  font-family: Arial, sans-serif;
+  color: #222;
+  background-color: #ffffff;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+nav a {
+  color: #0645ad;
+}
+
+h1 {
+  margin: 20px 0;
+  font-size: 28px;
+}
+
+.barre-3d {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.barre-3d select {
+  padding: 8px;
+  max-width: 100%;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 1100px;
+  border: 1px solid black;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid black;
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+th {
+  background-color: #eeeeee;
+}
+
+.btn-statut {
+  margin: 2px;
+  padding: 6px 8px;
+  cursor: pointer;
+  border: 1px solid #888;
+  border-radius: 4px;
+  background-color: #f2f2f2;
+  color: #222;
+}
+
+.btn-statut:hover:not(:disabled) {
+  background-color: #dddddd;
+}
+
+.btn-statut-actif {
+  background-color: #2b6cb0;
+  color: #ffffff;
+  font-weight: bold;
+  cursor: not-allowed;
+  border-color: #2b6cb0;
+}
+
+.task-cards {
+  display: none;
+}
+
+.task-card {
+  width: 100%;
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+.task-card h2 {
+  margin: 0 0 12px;
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+.task-card p {
+  margin: 8px 0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.task-card-label {
+  font-weight: bold;
+}
+
+.task-card-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.task-card-status .btn-statut {
+  flex: 1 1 120px;
+  margin: 0;
+}
+
+@media screen and (max-width: 900px) {
+  body {
+    padding: 16px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  .table-container {
+    display: none;
+  }
+
+  .task-cards {
+    display: block;
+    width: 100%;
+  }
+
+  .barre-3d {
+    align-items: stretch;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  h1 {
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  .barre-3d {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+  }
+
+  .barre-3d label {
+    margin-top: 5px;
+  }
+
+  .barre-3d select {
+    width: 100%;
+    padding: 10px;
+    font-size: 15px;
+  }
+
+  .task-card {
+    padding: 12px;
+  }
+
+  .task-card h2 {
+    font-size: 17px;
+  }
+
+  .task-card-status {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .task-card-status .btn-statut {
+    width: 100%;
+    padding: 9px 5px;
+    font-size: 13px;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  body {
+    padding: 8px;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+
+  .task-card {
+    padding: 10px;
+  }
+
+  .task-card-status {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<script type="text/javascript">
+let categoriesList = [
+  {"idCategory":1,"categoryName":"Recherche scientifique","validCategory":"1"},
+  {"idCategory":2,"categoryName":"Gestion de projet","validCategory":"1"},
+  {"idCategory":3,"categoryName":"Académique","validCategory":"1"},
+  {"idCategory":4,"categoryName":"Travaux académiques et controle continu","validCategory":"1"},
+  {"idCategory":5,"categoryName":"Portfolio et bilan de compétences","validCategory":"1"}
+];
+
+let statusList = [
+  {"idStatus":1,"statusName":"À faire"},
+  {"idStatus":2,"statusName":"En cours"},
+  {"idStatus":3,"statusName":"Terminé"},
+  {"idStatus":4,"statusName":"En attente"},
+  {"idStatus":5,"statusName":"Annulé"}
+];
+
+let phaseRealisationList = [
+  {"idphaseRealisation":1,"idCategory":1,"phaseName":"Définition de la problématique et des hypothèses"},
+  {"idphaseRealisation":2,"idCategory":1,"phaseName":"Revue de littérature et méthodologie"},
+  {"idphaseRealisation":3,"idCategory":1,"phaseName":"Analyse des données et rédaction finale"},
+  {"idphaseRealisation":4,"idCategory":2,"phaseName":"Analyse du besoin et planification"},
+  {"idphaseRealisation":5,"idCategory":2,"phaseName":"Conception et réalisation"},
+  {"idphaseRealisation":6,"idCategory":2,"phaseName":"Évaluation et validation du projet"},
+  {"idphaseRealisation":7,"idCategory":3,"phaseName":"Définition des objectifs académiques"},
+  {"idphaseRealisation":8,"idCategory":3,"phaseName":"Réalisation des travaux universitaires"},
+  {"idphaseRealisation":9,"idCategory":3,"phaseName":"Finalisation et remise des travaux"},
+  {"idphaseRealisation":10,"idCategory":4,"phaseName":"Analyse de la consigne"},
+  {"idphaseRealisation":11,"idCategory":4,"phaseName":"Réalisation et vérification"},
+  {"idphaseRealisation":12,"idCategory":4,"phaseName":"Correction et dépôt du rendu"},
+  {"idphaseRealisation":13,"idCategory":5,"phaseName":"Recensement des compétences et réalisations"},
+  {"idphaseRealisation":14,"idCategory":5,"phaseName":"Constitution du portfolio"},
+  {"idphaseRealisation":15,"idCategory":5,"phaseName":"Bilan des compétences et valorisation"}
+];
+
+let prioritiesList = [
+  {"idPriority":1,"priorityName":"Important et urgent","validPriority":"1"},
+  {"idPriority":2,"priorityName":"Important","validPriority":"1"},
+  {"idPriority":3,"priorityName":"Urgent","validPriority":"1"},
+  {"idPriority":4,"priorityName":"peu important","validPriority":"1"},
+  {"idPriority":5,"priorityName":"faible priorité","validPriority":"1"}
+];
+
+let TaskList = [];
+
+function initialiserTasks() {
+  let dataStringTasks = localStorage.getItem('TasksList');
+
+  if (dataStringTasks === null) {
+    TaskList = [
+      {
+        "idTask": 1,
+        "titleTask": "Rédaction chapitre 4",
+        "descriptionTask": "Analyse des résultats et discussion",
+        "cv": "",
+        "dateDebut": "2026-10-01",
+        "dateFin": "2026-10-15",
+        "idCategory": 1,
+        "idStatus": 2,
+        "idphaseRealisation": 3,
+        "idPriority": 1
+      },
+      {
+        "idTask": 2,
+        "titleTask": "Préparation diaporama soutenance",
+        "descriptionTask": "Synthèse méthodologique",
+        "cv": "",
+        "dateDebut": "2026-10-05",
+        "dateFin": "2026-10-20",
+        "idCategory": 3,
+        "idStatus": 1,
+        "idphaseRealisation": 9,
+        "idPriority": 2
+      },
+      {
+        "idTask": 3,
+        "titleTask": "Revue de littérature initiale",
+        "descriptionTask": "Tâche déjà terminée",
+        "cv": "",
+        "dateDebut": "2026-09-01",
+        "dateFin": "2026-09-25",
+        "idCategory": 1,
+        "idStatus": 3,
+        "idphaseRealisation": 2,
+        "idPriority": 3
+      }
+    ];
+    localStorage.setItem('TasksList', JSON.stringify(TaskList));
+  } else {
+    try {
+      TaskList = JSON.parse(dataStringTasks);
+      if (!Array.isArray(TaskList)) {
+        throw new Error("Format invalide");
+      }
+    } catch (erreur) {
+      TaskList = [];
+      localStorage.setItem('TasksList', JSON.stringify(TaskList));
+    }
+  }
+}
+
+initialiserTasks();
+
+document.addEventListener("DOMContentLoaded", function() {
+  displayTaskList();
+});
+
+function sauvegarderTasks() {
+  localStorage.setItem('TasksList', JSON.stringify(TaskList));
+}
+
+function updateTaskStatus(idTacheCible, nouveauStatutId) {
+  let tacheTrouvee = TaskList.find(
+    taskItem => Number(taskItem.idTask) === Number(idTacheCible)
+  );
+  if (!tacheTrouvee) return;
+
+  tacheTrouvee.idStatus = Number(nouveauStatutId);
+  sauvegarderTasks();
+  displayTaskList();
+}
+
+function comparerDates(dateA, dateB) {
+  if (!dateA && !dateB) return 0;
+  if (!dateA) return 1;
+  if (!dateB) return -1;
+  return String(dateA).localeCompare(String(dateB));
+}
+
+function ajouterCellule(ligne, contenu) {
+  let cellule = document.createElement('td');
+  cellule.textContent = contenu ?? "";
+  ligne.appendChild(cellule);
+}
+
+function ajouterChampCarte(carte, libelle, contenu) {
+  let paragraphe = document.createElement('p');
+  let label = document.createElement('span');
+  label.className = "task-card-label";
+  label.textContent = libelle + " : ";
+
+  let valeur = document.createElement('span');
+  valeur.textContent = contenu ?? "";
+
+  paragraphe.appendChild(label);
+  paragraphe.appendChild(valeur);
+  carte.appendChild(paragraphe);
+}
+
+function creerBoutonsStatut(idTask, statutActuel, conteneur) {
+  statusList.forEach(function(st) {
+    let estActif = Number(st.idStatus) === statutActuel;
+    let bouton = document.createElement('button');
+
+    bouton.type = "button";
+    bouton.className = "btn-statut";
+    if (estActif) {
+      bouton.classList.add('btn-statut-actif');
+      bouton.disabled = true;
+    }
+
+    bouton.textContent = st.statusName;
+    bouton.addEventListener('click', function() {
+      updateTaskStatus(idTask, st.idStatus);
+    });
+
+    conteneur.appendChild(bouton);
+  });
+}
+
+function displayTaskList() {
+  let tbody = document.getElementById('taskTableBody');
+  let conteneurCartes = document.getElementById('taskCards');
+  if (!tbody || !conteneurCartes) return;
+
+  tbody.innerHTML = "";
+  conteneurCartes.innerHTML = "";
+
+  let filtreStatut = document.getElementById('filtreStatut').value;
+  let triDate = document.getElementById('triDate').value;
+
+  let listeTaches = TaskList.filter(function(item) {
+    let statutActuel = item.idStatus ? Number(item.idStatus) : 1;
+    return filtreStatut === "" || statutActuel === Number(filtreStatut);
+  });
+
+  if (triDate !== "") {
+    listeTaches.sort(function(a, b) {
+      return comparerDates(a[triDate], b[triDate]);
+    });
+  }
+
+  listeTaches.forEach(function(item) {
+    let statutActuel = item.idStatus ? Number(item.idStatus) : 1;
+
+    let searchedCategory = categoriesList.find(c => Number(c.idCategory) === Number(item.idCategory));
+    let searchedStatus = statusList.find(s => Number(s.idStatus) === statutActuel);
+    let searchedPhase = phaseRealisationList.find(p => Number(p.idphaseRealisation) === Number(item.idphaseRealisation));
+    let searchedPriority = prioritiesList.find(p => Number(p.idPriority) === Number(item.idPriority));
+
+    let nomCategorie = searchedCategory ? searchedCategory.categoryName : "";
+    let nomStatut = searchedStatus ? searchedStatus.statusName : "";
+    let nomPhase = searchedPhase ? searchedPhase.phaseName : "";
+    let nomPriorite = searchedPriority ? searchedPriority.priorityName : "";
+
+    let ligne = document.createElement('tr');
+    ajouterCellule(ligne, item.idTask);
+    ajouterCellule(ligne, item.titleTask);
+    ajouterCellule(ligne, item.descriptionTask);
+    ajouterCellule(ligne, item.cv);
+    ajouterCellule(ligne, item.dateDebut);
+    ajouterCellule(ligne, item.dateFin);
+    ajouterCellule(ligne, nomCategorie);
+    ajouterCellule(ligne, nomStatut);
+    ajouterCellule(ligne, nomPhase);
+    ajouterCellule(ligne, nomPriorite);
+
+    let celluleStatuts = document.createElement('td');
+    creerBoutonsStatut(item.idTask, statutActuel, celluleStatuts);
+    ligne.appendChild(celluleStatuts);
+    tbody.appendChild(ligne);
+
+    let carte = document.createElement('article');
+    carte.className = "task-card";
+
+    let titre = document.createElement('h2');
+    titre.textContent = item.titleTask || "Tâche sans titre";
+    carte.appendChild(titre);
+
+    ajouterChampCarte(carte, "ID", item.idTask);
+    ajouterChampCarte(carte, "Description", item.descriptionTask);
+    ajouterChampCarte(carte, "CV", item.cv);
+    ajouterChampCarte(carte, "Date de début", item.dateDebut);
+    ajouterChampCarte(carte, "Date de fin", item.dateFin);
+    ajouterChampCarte(carte, "Catégorie", nomCategorie);
+    ajouterChampCarte(carte, "Statut actuel", nomStatut);
+    ajouterChampCarte(carte, "Phase de réalisation", nomPhase);
+    ajouterChampCarte(carte, "Priorité", nomPriorite);
+
+    let titreStatuts = document.createElement('p');
+    titreStatuts.className = "task-card-label";
+    titreStatuts.textContent = "Modifier le statut :";
+    carte.appendChild(titreStatuts);
+
+    let zoneStatuts = document.createElement('div');
+    zoneStatuts.className = "task-card-status";
+    creerBoutonsStatut(item.idTask, statutActuel, zoneStatuts);
+    carte.appendChild(zoneStatuts);
+
+    conteneurCartes.appendChild(carte);
+  });
+
+  if (tbody.children.length === 0) {
+    let ligneVide = document.createElement('tr');
+    let celluleVide = document.createElement('td');
+    celluleVide.colSpan = 11;
+    celluleVide.textContent = "Aucune tâche à afficher.";
+    ligneVide.appendChild(celluleVide);
+    tbody.appendChild(ligneVide);
+
+    let messageVide = document.createElement('p');
+    messageVide.textContent = "Aucune tâche à afficher.";
+    messageVide.className = "task-card";
+    conteneurCartes.appendChild(messageVide);
+  }
+}
+
+function supprimerToutesLesTaches() {
+  if (!confirm("Voulez-vous vraiment supprimer toutes les tâches ?")) return;
+  TaskList = [];
+  sauvegarderTasks();
+  displayTaskList();
+}
+</script>
+</head>
+
+<body>
+
+<nav>
+  <a href="https://lovensky.alwaysdata.net/Step3b.html">Ajouter une tâche</a>
+  <span aria-hidden="true">|</span>
+  <a href="#" onclick="supprimerToutesLesTaches(); return false;">Supprimer toutes les tâches</a>
+</nav>
+
+<h1>Liste récapitulative des tâches</h1>
+
+<div class="barre-3d">
+  <label for="filtreStatut">Filtrer par statut :</label>
+  <select id="filtreStatut" onchange="displayTaskList()">
+    <option value="">Tous</option>
+    <option value="1">À faire</option>
+    <option value="2">En cours</option>
+    <option value="3">Terminé</option>
+    <option value="4">En attente</option>
+    <option value="5">Annulé</option>
+  </select>
+
+  <span aria-hidden="true">|</span>
+
+  <label for="triDate">Trier par date :</label>
+  <select id="triDate" onchange="displayTaskList()">
+    <option value="">Aucun tri</option>
+    <option value="dateDebut">Date de début</option>
+    <option value="dateFin">Date de fin</option>
+  </select>
+</div>
+
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Titre</th>
+        <th>Description</th>
+        <th>CV</th>
+        <th>Date de début</th>
+        <th>Date de fin</th>
+        <th>Catégorie</th>
+        <th>Statut</th>
+        <th>Phase de réalisation</th>
+        <th>Priorité</th>
+        <th>Statuts</th>
+      </tr>
+    </thead>
+    <tbody id="taskTableBody"></tbody>
+  </table>
+</div>
+
+<div id="taskCards" class="task-cards"></div>
+
+</body>
+
+</html>
