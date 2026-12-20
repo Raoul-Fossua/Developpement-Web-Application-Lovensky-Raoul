@@ -8,21 +8,125 @@
 <title>Liste des tâches</title>
 
 <style>
+:root {
+  --primary: #1e3a8a;
+  --primary-hover: #1d4ed8;
+  --danger: #dc2626;
+  --bg-page: #f4f6f9;
+  --bg-card: #ffffff;
+  --text-main: #1f2937;
+  --border: #e5e7eb;
+  --radius: 8px;
+  --shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 20px;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+nav {
+  margin-bottom: 24px;
+  padding: 12px 20px;
+  background-color: var(--primary);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.14);
+  transition: background-color 0.2s ease;
+}
+
+nav a:hover {
+  background-color: rgba(255, 255, 255, 0.26);
+}
+
+nav a:last-child {
+  background-color: rgba(220, 38, 38, 0.85);
+}
+
+nav a:last-child:hover {
+  background-color: var(--danger);
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 26px;
+  color: var(--primary);
+  font-weight: 700;
+}
+
 table {
-table-layout: auto;
-width: 100%;
-border: 1px solid black;
-border-collapse: collapse;
+  table-layout: auto;
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--bg-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
 }
 
 th, td {
-border: 1px solid black;
-padding: 8px;
-text-align: left;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid #f1f5f9;
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+  font-size: 14px;
+}
+
+th:last-child, td:last-child {
+  border-right: none;
 }
 
 th {
-background-color: #eeeeee;
+  background-color: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+tbody tr:hover {
+  background-color: #eff6ff;
+}
+
+@media screen and (max-width: 900px) {
+  body {
+    padding: 14px 10px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
 }
 </style>
 
@@ -113,7 +217,7 @@ categoryElement => categoryElement.idCategory == searchedIdCategory
 let searchedIdStatus = item.idStatus;
 
 let searchedStatus = statusList.find(
-statusElement => statusElement.idStatuts == searchedIdStatus
+statusElement => statusElement.idStatus == searchedIdStatus
 );
 
 
@@ -167,7 +271,7 @@ document.getElementById('taskTableBody').insertAdjacentHTML("beforeend", codeHTM
 
 
 <nav>
-<a href="Step3b.html">Ajouter une tâche</a>
+<a href="https://lovensky.alwaysdata.net/Step3b.html">Ajouter une tâche</a>
 
 
 <a href="javascript:localStorage.removeItem('TasksList');location.reload();">
